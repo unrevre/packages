@@ -1,0 +1,23 @@
+# Maintainer: Ran Bi <unrevre@gmail.com>
+
+# TTF outline conversion of the lemon bitmap font.
+# lemon.ttf is generated from cmvnd/lemon.bdf at unrevre/fonts r7 (8aae488).
+
+_pkgname=bitmap-fonts-ttf
+pkgname=${_pkgname}
+pkgver=0.r7.8aae488
+pkgrel=1
+pkgdesc="TTF outline conversion of the lemon bitmap font"
+arch=('any')
+url="https://github.com/unrevre/fonts"
+license=('GPL-3.0-only')
+depends=()
+source=("lemon.ttf"
+        "LICENSE::https://raw.githubusercontent.com/unrevre/fonts/8aae488343db6c5018772ec195c91ba5989eae79/LICENSE")
+sha256sums=('d47a3a508e7a42270623a7d824179cb66af54255331b732dd2573b313caa01b1'
+            '122af4eba47a66dc6017d1427304888623080430aed7af6a3df0d747b8c8724b')
+
+package() {
+    install -Dm644 "$srcdir/lemon.ttf" "$pkgdir/usr/share/fonts/TTF/lemon.ttf"
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
